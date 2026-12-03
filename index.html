@@ -2347,9 +2347,11 @@ function toggleLang(){
       var label = ciudad === 'tijuana' ? 'Tijuana' : 'Monterrey';
       if (currentUser) logActividad(currentUser.username, 'modulo', 'Deadpool-' + label);
       try { showToast('Abriendo Flujo y Gastos · ' + label + '…'); } catch(e) {}
-      var version = await _extraerVersionRemota(DEADPOOL_URL);
+      var targetFile = ciudad === 'monterrey' ? 'index_v2.html' : 'index.html';
+      var targetURL  = DEADPOOL_URL + targetFile;
+      var version = await _extraerVersionRemota(targetURL);
       var bust = version ? ('v=' + encodeURIComponent(version)) : ('t=' + Date.now());
-      window.location.href = DEADPOOL_URL + '?' + bust;
+      window.location.href = targetURL + '?' + bust;
     }
     function irAFiscal() {
       const mods = Array.isArray(currentUser && currentUser.modulos) ? currentUser.modulos : [];
