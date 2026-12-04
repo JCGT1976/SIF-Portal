@@ -2160,6 +2160,23 @@ function toggleLang(){
       const btnAct = document.getElementById('btnActivityAdmin');
       if (btnAct) btnAct.style.display = (currentUser.username === 'jcgonzalez') ? 'inline-flex' : 'none';
 
+      // ── PLAZA: controla visibilidad de KPIs Tijuana / Monterrey ──────────
+      var plaza = currentUser.plaza || 'tijuana';
+      var esMaster = currentUser.rol === 'admin_master';
+      var verTJ  = esMaster || plaza === 'tijuana' || plaza === 'ambas';
+      var verMTY = esMaster || plaza === 'monterrey' || plaza === 'ambas';
+      var cardTJ  = document.getElementById('modCardDeadpool');
+      var cardMTY = document.getElementById('modCardDeadpoolMty');
+      if (cardTJ)  cardTJ.style.display  = verTJ  ? '' : 'none';
+      if (cardMTY) cardMTY.style.display = verMTY ? '' : 'none';
+      // Ciudad por defecto según plaza
+      try {
+        var _ciu = localStorage.getItem('sif_dp_ciudad') || '';
+        if (!_ciu || _ciu === 'tijuana' && plaza === 'monterrey') {
+          localStorage.setItem('sif_dp_ciudad', plaza === 'monterrey' ? 'monterrey' : 'tijuana');
+        }
+      } catch(e) {}
+
       // Fiscal: acceso a admin_master y a usuarios con 'fiscal' en su modulos[]
       const fiscalCard = document.getElementById('modCardFiscal');
       if (fiscalCard) {
