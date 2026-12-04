@@ -1254,6 +1254,7 @@
         <!-- MODULE 2 : FISCAL (ACTIVE) -->
         
         <article class="mod-card" data-status="active" id="modCardDeadpool" onclick="irADeadpool()" style="cursor:pointer"><header class="mod-head"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 3 3 5-6"/></svg></div><h2 class="mod-title">Flujo y Gastos</h2><span class="mod-status" id="deadpoolStatus"><span class="mod-status-dot"></span>Activo</span></header></article>
+        <article class="mod-card" data-status="active" id="modCardDeadpoolMty" onclick="irADeadpoolMty()" style="cursor:pointer;background:#fff;border:2px solid #003DA5;"><header class="mod-head"><div class="mod-icon" style="background:rgba(0,61,165,.08)"><svg viewBox="0 0 24 24" fill="none" stroke="#003DA5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 3 3 5-6"/></svg></div><h2 class="mod-title" style="color:#003DA5;">Flujo y Gastos</h2><span class="mod-status" style="background:rgba(0,61,165,.1);color:#003DA5;"><span class="mod-status-dot" style="background:#003DA5;"></span>Monterrey</span></header></article>
             <article class="mod-card" data-status="active" id="modCardFiscal">
           <header class="mod-head">
             <div class="mod-icon">
@@ -2349,6 +2350,14 @@ function toggleLang(){
       try { showToast('Abriendo Flujo y Gastos · ' + label + '…'); } catch(e) {}
       var targetFile = ciudad === 'monterrey' ? 'index_v2.html' : 'index.html';
       var targetURL  = DEADPOOL_URL + targetFile;
+      var version = await _extraerVersionRemota(targetURL);
+      var bust = version ? ('v=' + encodeURIComponent(version)) : ('t=' + Date.now());
+      window.location.href = targetURL + '?' + bust;
+    }
+    async function irADeadpoolMty() {
+      if (currentUser) logActividad(currentUser.username, 'modulo', 'Deadpool-Monterrey');
+      try { showToast('Abriendo Flujo y Gastos · Monterrey…'); } catch(e) {}
+      var targetURL = DEADPOOL_URL + 'index_mty.html';
       var version = await _extraerVersionRemota(targetURL);
       var bust = version ? ('v=' + encodeURIComponent(version)) : ('t=' + Date.now());
       window.location.href = targetURL + '?' + bust;
