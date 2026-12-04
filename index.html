@@ -2669,6 +2669,13 @@ function toggleLang(){
                 <div><div class="usu-field-label">Rol</div>
                   <select id="nuRol" class="field-input"><option value="view">view</option><option value="income">income</option><option value="cohost">cohost</option><option value="admin">admin</option></select>
                 </div>
+                <div><div class="usu-field-label">Plaza</div>
+                  <select id="nuPlaza" class="field-input">
+                    <option value="tijuana">Tijuana B.C.</option>
+                    <option value="monterrey">Monterrey N.L.</option>
+                    <option value="ambas">Ambas plazas</option>
+                  </select>
+                </div>
                 <div><div class="usu-field-label">Contraseña inicial</div><input id="nuPwd" class="field-input" type="password" placeholder="Mínimo 8 caracteres"></div>
               </div>
               <button class="usu-btn" style="background:var(--brand-800);color:var(--paper);border-color:var(--brand-800);" onclick="createUser()">➕ Crear usuario</button>
@@ -2823,6 +2830,7 @@ function toggleLang(){
       const usuario = document.getElementById('nuUsuario').value.trim();
       const nombre  = document.getElementById('nuNombre').value.trim();
       const rol     = document.getElementById('nuRol').value;
+      const plaza   = document.getElementById('nuPlaza').value || 'tijuana';
       const pwd     = document.getElementById('nuPwd').value;
 
       if (!usuario||!nombre||!pwd) { showToast('Completa todos los campos'); return; }
@@ -2830,7 +2838,7 @@ function toggleLang(){
 
       const hash = await sha256(pwd);
       const { error } = await sb.from('usuarios').insert([{
-        username: usuario, nombre, rol, pwd_hash: hash, activo: true, debe_cambiar: false
+        username: usuario, nombre, rol, plaza, pwd_hash: hash, activo: true, debe_cambiar: false
       }]);
       if (error) { showToast(`Error: ${error.message}`); return; }
       showToast(`Usuario ${usuario} creado ✓`);
