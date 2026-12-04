@@ -2853,9 +2853,17 @@ function toggleLang(){
       if (!usuario||!nombre||!pwd) { showToast('Completa todos los campos'); return; }
       if (pwd.length < 8) { showToast('Contraseña mínimo 8 caracteres'); return; }
 
+      // 1. Crear en Supabase Auth
+      const email = usuario + '@mitech.local';
+      const { data: authData, error: authError } = await sb.auth.signUp({ email, password: pwd });
+      if (authError) { showToast(`Error Auth: ${authError.message}`); return; }
+      const auth_id = authData.user?.id;
+      if (!auth_id) { showToast('Error: no se obtuvo auth_id'); return; }
+
+      // 2. Crear perfil en tabla usuarios
       const hash = await sha256(pwd);
       const { error } = await sb.from('usuarios').insert([{
-        username: usuario, nombre, rol, plaza, pwd_hash: hash, activo: true, debe_cambiar: false
+        username: usuario, nombre, rol, plaza, auth_id, pwd_hash: hash, activo: true, debe_cambiar: false
       }]);
       if (error) { showToast(`Error: ${error.message}`); return; }
       showToast(`Usuario ${usuario} creado ✓`);
