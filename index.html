@@ -1070,43 +1070,45 @@
   </style>
 
 
-<style id="pp-fullui">
-#ppOverlay{position:fixed!important;inset:0!important;display:none;align-items:center!important;justify-content:center!important;z-index:9999!important;padding:24px!important;box-sizing:border-box!important;background:rgba(4,10,22,0.93)!important;gap:20px!important;}
+
+<style id="pp-v3">
+#ppOverlay{position:fixed!important;inset:0!important;display:none!important;align-items:center!important;justify-content:center!important;z-index:9999!important;padding:24px!important;box-sizing:border-box!important;background:rgba(4,10,22,0.93)!important;gap:0!important;}
 #ppOverlay.pp-show{display:flex!important;}
-.pp-card{background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-width:0!important;}
-#ppNewCard{background:#0b1930;border:1px solid #1a3a6e;border-radius:20px;width:100%;max-width:680px;overflow:hidden;font-family:inherit;}
-#ppNewCard .pph{background:#1a52a0;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;}
-#ppNewCard .pph-l{display:flex;align-items:center;gap:10px;}
-.pp-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:ppblink 1.8s infinite;}
-@keyframes ppblink{0%,100%{opacity:1;}50%{opacity:.3;}}
+#ppOverlay .pp-card{display:none!important;}
+#ppNewCard{background:#0b1930;border:1px solid #1a3a6e;border-radius:20px;width:100%;max-width:680px;overflow:hidden;}
+.pph{background:#1a52a0;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;}
+.pph-l{display:flex;align-items:center;gap:10px;}
+.pp-livedot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:ppblink 1.8s infinite;}
+@keyframes ppblink{0%,100%{opacity:1}50%{opacity:.25}}
 .pph-title{color:#fff;font-size:14px;font-weight:500;}
-.pph-badge{background:rgba(255,255,255,0.18);color:#fff;font-size:11px;padding:2px 10px;border-radius:20px;}
-.pph-date{color:rgba(255,255,255,0.6);font-size:12px;}
-.pph-close{background:rgba(255,255,255,0.12);border:none;color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;}
-.pp-hero{padding:22px 24px 8px;}
-.pp-hero-label{color:#4baee8;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
-.pp-hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;}
-#ppFixVal{color:#fff;font-size:48px;font-weight:400;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.01em;}
-#ppFixTxt{color:#22c55e;font-size:13px;margin-top:4px;}
-.pp-hero-chart{flex:1;height:70px;position:relative;min-width:0;}
-.pp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 24px;}
+.pph-badge{background:rgba(255,255,255,0.2);color:#fff;font-size:11px;padding:2px 10px;border-radius:20px;}
+.pph-date{color:rgba(255,255,255,0.65);font-size:12px;}
+.pph-close{background:rgba(255,255,255,0.14);border:none;color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:16px;line-height:1;}
+.pp-hero{padding:22px 24px 12px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.pp-hero-lbl{color:#4baee8;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+.pp-hero-row{display:flex;align-items:flex-end;gap:24px;}
+.pp-hero-left{flex-shrink:0;}
+#ppFixVal{color:#fff;font-size:52px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.02em;display:block;}
+#ppFixTxt{color:#22c55e;font-size:13px;margin-top:5px;display:block;}
+.pp-hero-chart{flex:1;height:72px;position:relative;min-width:0;}
+.pp-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 24px;}
 .pp-tile{background:#0d1f3c;border:1px solid #1a3a6e;border-radius:14px;padding:16px 18px;}
-.pp-tile-lbl{color:#4baee8;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:6px;}
-.pp-tile-val{color:#fff;font-size:28px;font-weight:400;font-variant-numeric:tabular-nums;line-height:1.2;}
-.pp-tile-sub{color:#64748b;font-size:11px;margin-top:3px;margin-bottom:10px;}
-.pp-tile-chart{height:48px;position:relative;}
-.pp-row3{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;padding:0 24px 16px;}
+.pp-tlbl{color:#4baee8;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:6px;}
+.pp-tval{color:#fff;font-size:30px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1.1;}
+.pp-tsub{color:#64748b;font-size:11px;margin-top:3px;margin-bottom:10px;}
+.pp-tchart{height:50px;position:relative;}
+.pp-g3{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;padding:0 24px 18px;}
 .pp-stat{background:#0d1f3c;border:1px solid #1a3a6e;border-radius:12px;padding:12px 16px;}
-.pp-stat-lbl{color:#4baee8;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:4px;}
-.pp-stat-val{color:#fff;font-size:20px;font-weight:400;font-variant-numeric:tabular-nums;}
+.pp-slbl{color:#4baee8;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:5px;}
+.pp-sval{color:#fff;font-size:21px;font-weight:400;font-variant-numeric:tabular-nums;}
+.pp-ssub{color:#475569;font-size:10px;margin-top:3px;}
 .pp-green{color:#22c55e!important;}
-.pp-alert2{background:#140f00;border:1px solid #78350f;border-radius:12px;padding:12px 16px;display:flex;align-items:flex-start;gap:10px;}
-.pp-alert2-icon{color:#f59e0b;font-size:14px;margin-top:1px;flex-shrink:0;}
-.pp-alert2-ttl{color:#fbbf24;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;}
-.pp-alert2-body{color:#fde68a;font-size:12px;margin-top:3px;line-height:1.5;}
-.pp-footer{padding:10px 24px 16px;display:flex;justify-content:space-between;align-items:center;}
-.pp-footer-src{color:#1e3a5a;font-size:11px;}
-.pp-footer-ts{color:#1e3a5a;font-size:11px;}
+.pp-aler{background:#140f00;border:1px solid #78350f;border-radius:12px;padding:12px 16px;display:flex;align-items:flex-start;gap:9px;}
+.pp-aler-ico{color:#f59e0b;font-size:16px;line-height:1;flex-shrink:0;}
+.pp-aler-ttl{color:#fbbf24;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:500;}
+.pp-aler-txt{color:#fde68a;font-size:11px;margin-top:4px;line-height:1.5;}
+.pp-foot{padding:10px 24px 16px;display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.05);}
+.pp-foot span{color:#1e3a5a;font-size:11px;}
 </style>
 </head>
 <body>
@@ -1524,7 +1526,7 @@
 
   <script>
     /* âââââââââââââââââââââââ CONFIG âââââââââââââââââââââââ */
-    const APP_VERSION = '2026.12.18.5';
+    const APP_VERSION = '2026.12.18.6';
     const SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
     const SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
     const DEADPOOL_URL  = 'https://jcgt1976.github.io/Deadpool/';
@@ -3229,33 +3231,32 @@ var PP_RAW='https://raw.githubusercontent.com/JCGT1976/SIF-Portal/main/indicador
 <!-- /MODAL SELECTOR CIUDAD DEADPOOL -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 
-<script id="pp-fullui-init">
-document.addEventListener("DOMContentLoaded", function() {
-  var ov = document.getElementById("ppOverlay");
-  if (!ov) return;
-  var oldCards = ov.querySelectorAll(".pp-card");
-  oldCards.forEach(function(c) { c.style.display = "none"; });
-  if (!document.getElementById("ppNewCard")) {
-    var wrap = document.createElement("div");
-    wrap.innerHTML = "<div id=\"ppNewCard\"><div class=\"pph\"><div class=\"pph-l\"><div class=\"pp-dot\"></div><span class=\"pph-title\">Indicadores Macro</span><span class=\"pph-badge\">En vivo</span></div><div class=\"pph-l\"><span class=\"pph-date\" id=\"ppTs\">18 dic 2026</span><button class=\"pph-close\" onclick=\"cerrarPopup()\">x</button></div></div><div class=\"pp-hero\"><div class=\"pp-hero-label\">USD / MXN FIX</div><div class=\"pp-hero-row\"><div><div id=\"ppFixVal\">19.9222</div><div id=\"ppFixTxt\">▲ +7.33% vs anterior</div></div><div class=\"pp-hero-chart\"><canvas id=\"ppHeroFX\" role=\"img\" aria-label=\"Tendencia USD/MXN\"></canvas></div></div></div><div class=\"pp-grid2\"><div class=\"pp-tile\"><div class=\"pp-tile-lbl\">Tasa Banxico</div><div class=\"pp-tile-val\" id=\"ppTasaVal\">6.25%</div><div class=\"pp-tile-sub\">Sin cambio · 17 dic 2026</div><div class=\"pp-tile-chart\"><canvas id=\"ppChTasa\" role=\"img\" aria-label=\"Tasa historica\"></canvas></div></div><div class=\"pp-tile\"><div class=\"pp-tile-lbl\">Inflacion anual INEGI</div><div class=\"pp-tile-val\" id=\"ppInflVal\">3.72%</div><div class=\"pp-tile-sub\" id=\"ppInflSub\">↘ Baja 1Q-dic · 4to mes al alza</div><div class=\"pp-tile-chart\"><canvas id=\"ppChInfl\" role=\"img\" aria-label=\"Inflacion historica\"></canvas></div></div></div><div class=\"pp-row3\"><div class=\"pp-stat\"><div class=\"pp-stat-lbl\">Diesel MX</div><div class=\"pp-stat-val\">$26.85<span style=\"font-size:12px;color:#64748b;\">/L</span></div></div><div class=\"pp-stat\"><div class=\"pp-stat-lbl\">Cruce Otay</div><div class=\"pp-stat-val pp-green\">-20%</div></div><div class=\"pp-alert2\"><span class=\"pp-alert2-icon\">⚡</span><div><div class=\"pp-alert2-ttl\">Alerta · flujo efectivo</div><div class=\"pp-alert2-body\" id=\"ppAlerta\">USD/MXN sube a 19.92; inflacion baja a 3.72% en 1Q-dic; Banxico mantiene tasa 6.25%</div></div></div></div><div class=\"pp-footer\"><span class=\"pp-footer-src\">Banxico · INEGI · TijuanaEDC</span><span class=\"pp-footer-ts\" id=\"ppFuente\">open.er-api · 18 dic 2026</span></div></div>";
-    ov.appendChild(wrap.firstChild);
-  }
-  setTimeout(_ppFullInitCharts, 400);
+
+<div id="ppNewCard"><div class="pph"><div class="pph-l"><div class="pp-livedot"></div><span class="pph-title">Indicadores Macro</span><span class="pph-badge">En vivo</span></div><div class="pph-l"><span class="pph-date" id="ppTs">18 dic 2026</span><button class="pph-close" onclick="cerrarPopup()">x</button></div></div><div class="pp-hero"><div class="pp-hero-lbl">USD / MXN FIX</div><div class="pp-hero-row"><div class="pp-hero-left"><span id="ppFixVal">19.9222</span><span id="ppFixTxt">▲ +7.33% vs anterior</span></div><div class="pp-hero-chart"><canvas id="ppHeroFX" role="img" aria-label="USD/MXN tendencia"></canvas></div></div></div><div class="pp-g2"><div class="pp-tile"><div class="pp-tlbl">Tasa Banxico</div><div class="pp-tval" id="ppTasaVal">6.25%</div><div class="pp-tsub">Sin cambio &middot; 17 dic 2026</div><div class="pp-tchart"><canvas id="ppChTasa" role="img" aria-label="Tasa historica"></canvas></div></div><div class="pp-tile"><div class="pp-tlbl">Inflaci&oacute;n anual INEGI</div><div class="pp-tval" id="ppInflVal">3.72%</div><div class="pp-tsub" id="ppInflSub">↘ Baja 1Q-dic &middot; 4to mes al alza</div><div class="pp-tchart"><canvas id="ppChInfl" role="img" aria-label="Inflacion historica"></canvas></div></div></div><div class="pp-g3"><div class="pp-stat"><div class="pp-slbl">Diesel MX</div><div class="pp-sval">$26.85<span style="font-size:12px;color:#475569;">/L</span></div><div class="pp-ssub">oct 2026</div></div><div class="pp-stat"><div class="pp-slbl">Cruce Otay</div><div class="pp-sval pp-green">-20%</div><div class="pp-ssub">pases &aacute;giles</div></div><div class="pp-aler"><span class="pp-aler-ico">&#9889;</span><div><div class="pp-aler-ttl">Alerta &middot; flujo efectivo</div><div class="pp-aler-txt" id="ppAlerta">USD/MXN sube a 19.92; inflacion baja a 3.72% en 1Q-dic; Banxico mantiene tasa 6.25%</div></div></div></div><div class="pp-foot"><span>Banxico &middot; INEGI &middot; TijuanaEDC</span><span id="ppFuente">open.er-api &middot; 18 dic 2026</span></div></div>
+<script id="pp-v3-init">
+document.addEventListener("DOMContentLoaded",function(){
+  var ov=document.getElementById("ppOverlay");
+  var card=document.getElementById("ppNewCard");
+  if(!ov||!card)return;
+  card.style.display="";
+  ov.appendChild(card);
+  setTimeout(_ppV3Charts,350);
 });
-function _ppFullInitCharts() {
-  if (typeof Chart === "undefined" || window._ppFullChartsOk) return;
-  var fxD = [18.59,18.68,18.80,18.95,19.10,19.25,19.44,19.61,19.78,19.92,19.93];
-  var tasaD = [8.00,7.75,7.50,7.25,7.00,6.75,6.50,6.25,6.25];
-  var inflD = [2.97,3.14,3.42,3.56,3.75,3.88,3.72];
-  var hFX = document.getElementById("ppHeroFX");
-  var hTasa = document.getElementById("ppChTasa");
-  var hInfl = document.getElementById("ppChInfl");
-  if (!hFX || !hTasa || !hInfl) return;
-  new Chart(hFX, {type:"line",data:{labels:fxD.map(function(_,i){return i;}),datasets:[{data:fxD,borderColor:"#1b7ec8",borderWidth:2.5,pointRadius:0,fill:true,backgroundColor:"rgba(27,126,200,0.08)",tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1200},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:18.3,max:20.1}}}});
-  new Chart(hTasa, {type:"line",data:{labels:tasaD.map(function(_,i){return i;}),datasets:[{data:tasaD,borderColor:"#4baee8",borderWidth:2,pointRadius:0,fill:true,backgroundColor:"rgba(75,174,232,0.08)",tension:0.3,borderDash:[]}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1000},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:5.8,max:8.3}}}});
-  new Chart(hInfl, {type:"bar",data:{labels:["jul","ago","sep","oct","nov","dic","1Q"],datasets:[{data:inflD,backgroundColor:inflD.map(function(v,i){return i===inflD.length-1?"#1b7ec8":"rgba(27,126,200,0.3)";}),borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:900},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:2.6,max:4.1}}}});
-  window._ppFullChartsOk = true;
+function _ppV3Charts(){
+  if(typeof Chart==="undefined"||window._ppV3ok)return;
+  var fxD=[18.59,18.68,18.80,18.95,19.10,19.25,19.44,19.61,19.78,19.92,19.93];
+  var tsD=[8.00,7.75,7.50,7.25,7.00,6.75,6.50,6.25,6.25];
+  var inD=[2.97,3.14,3.42,3.56,3.75,3.88,3.72];
+  var hFX=document.getElementById("ppHeroFX");
+  var hTs=document.getElementById("ppChTasa");
+  var hIn=document.getElementById("ppChInfl");
+  if(!hFX||!hTs||!hIn)return;
+  new Chart(hFX,{type:"line",data:{labels:fxD.map(function(_,i){return i;}),datasets:[{data:fxD,borderColor:"#1b7ec8",borderWidth:2.5,pointRadius:0,fill:true,backgroundColor:"rgba(27,126,200,0.08)",tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1400},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:18.3,max:20.1}}}});
+  new Chart(hTs,{type:"line",data:{labels:tsD.map(function(_,i){return i;}),datasets:[{data:tsD,borderColor:"#4baee8",borderWidth:2,pointRadius:[0,0,0,0,0,0,0,5,0],pointBackgroundColor:"#4baee8",fill:true,backgroundColor:"rgba(75,174,232,0.07)",tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1200},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:5.9,max:8.3}}}});
+  new Chart(hIn,{type:"bar",data:{labels:["j","a","s","o","n","d","1Q"],datasets:[{data:inD,backgroundColor:inD.map(function(v,i){return i===inD.length-1?"#1b7ec8":"rgba(27,126,200,0.3)";}),borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1000},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:2.6,max:4.1}}}});
+  window._ppV3ok=true;
 }
 </script>
+
 </body>
 </html>
