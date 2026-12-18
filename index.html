@@ -1068,6 +1068,25 @@
     .pp-alerta svg{width:14px;height:14px;stroke:var(--warning);fill:none;stroke-width:2;flex-shrink:0;margin-top:1px}
     .pp-ts{text-align:center;font-size:11px;color:var(--ink-300);padding:10px 4px 6px;font-family:var(--font-sans)}
   </style>
+<style id="pp-mi-tech">
+#ppOverlay{background:rgba(8,16,32,0.92)!important;gap:20px!important;padding:32px!important;}
+.pp-card{background:#0d1f3c!important;border:1px solid #1b4f8a!important;border-radius:16px!important;overflow:hidden!important;min-width:300px!important;}
+.pp-card-header{background:#1a52a0!important;padding:14px 20px!important;}
+.pp-card-title,.pp-titulo{color:#fff!important;font-size:14px!important;font-weight:500!important;}
+.pp-kpi-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;padding:16px!important;}
+.pp-kpi{background:#122244!important;border:1px solid #1b4f8a!important;border-radius:10px!important;padding:12px 14px!important;}
+.pp-kpi-label,.pp-label{color:#4baee8!important;font-size:10px!important;text-transform:uppercase!important;letter-spacing:.07em!important;font-weight:500!important;}
+#ppFixVal,#ppTasaVal,#ppInflVal{color:#fff!important;font-size:28px!important;font-weight:500!important;font-variant-numeric:tabular-nums!important;display:block!important;line-height:1.2!important;}
+#ppFixTxt{color:#22c55e!important;font-size:12px!important;}
+.pp-alerta{background:#1a1500!important;border:1px solid #78350f!important;border-radius:10px!important;margin:0 16px 16px!important;padding:12px 14px!important;}
+.pp-alerta-titulo{color:#fbbf24!important;font-size:11px!important;text-transform:uppercase!important;font-weight:500!important;}
+.pp-alerta-texto,.pp-alerta-body{color:#fde68a!important;font-size:12px!important;line-height:1.5!important;}
+.pp-badge{background:rgba(255,255,255,0.18)!important;color:#fff!important;border-radius:20px!important;font-size:11px!important;padding:2px 9px!important;}
+.pp-ts,.pp-fuente{color:#2a4f7a!important;font-size:11px!important;padding:0 16px 14px!important;}
+.pp-chart-wrap{height:52px;margin-top:10px;position:relative;}
+.pp-chart-axis{display:flex;justify-content:space-between;margin-top:3px;}
+.pp-chart-axis span{color:#2a4f7a;font-size:10px;}
+</style>
 </head>
 <body>
 
@@ -1484,7 +1503,7 @@
 
   <script>
     /* âââââââââââââââââââââââ CONFIG âââââââââââââââââââââââ */
-    const APP_VERSION = '2026.12.18.2';
+    const APP_VERSION = '2026.12.18.3';
     const SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
     const SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
     const DEADPOOL_URL  = 'https://jcgt1976.github.io/Deadpool/';
@@ -2958,17 +2977,47 @@ function toggleLang(){
     window.cerrarPwdReseteada = cerrarPwdReseteada;
     window.createUser = createUser;
 
-        async function ppFetchLiveFX() {
+        function _ppInitCharts() {
+  if (window._ppChFX && window._ppChInfl) return;
+  if (typeof Chart === "undefined") return;
+  var fxEl = document.getElementById("ppFixVal");
+  var inflEl = document.getElementById("ppInflVal");
+  if (!fxEl || !inflEl) return;
+  function mkWrap(parent, id, lblL, lblR) {
+    if (document.getElementById(id)) return document.getElementById(id);
+    var w = document.createElement("div");
+    w.className = "pp-chart-wrap";
+    var c = document.createElement("canvas");
+    c.id = id;
+    w.appendChild(c);
+    parent.appendChild(w);
+    var ax = document.createElement("div");
+    ax.className = "pp-chart-axis";
+    ax.innerHTML = "<span>" + lblL + "</span><span>" + lblR + "</span>";
+    parent.appendChild(ax);
+    return c;
+  }
+  var fxP = fxEl.parentElement;
+  var inflP = inflEl.parentElement;
+  var fxCanvas = mkWrap(fxP, "ppChFX", "nov 17", "dic 17");
+  var inflCanvas = mkWrap(inflP, "ppChInfl", "jul", "1Q-dic");
+  var fxD = [18.59,18.72,18.95,19.18,19.44,19.61,19.78,19.92,19.93];
+  var inD = [2.97,3.14,3.42,3.56,3.75,3.88,3.72];
+  window._ppChFX = new Chart(fxCanvas, {type:"line",data:{labels:fxD.map(function(_,i){return i;}),datasets:[{data:fxD,borderColor:"#1b7ec8",borderWidth:2,pointRadius:0,fill:true,backgroundColor:"rgba(27,126,200,0.12)"}]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:18.3,max:20.1}}}});
+  window._ppChInfl = new Chart(inflCanvas, {type:"bar",data:{labels:["j","a","s","o","n","d","1Q"],datasets:[{data:inD,backgroundColor:inD.map(function(v,i){return i===inD.length-1?"#1b7ec8":"rgba(27,126,200,0.35)";}),borderRadius:3,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:2.5,max:4.2}}}});
+}
+async function ppFetchLiveFX() {
   try {
     var r = await fetch("https://open.er-api.com/v6/latest/USD", { cache: "no-store" });
     if (!r.ok) return;
     var d = await r.json();
     if (!d || !d.rates || !d.rates.MXN) return;
     var fix = Number(d.rates.MXN);
-    var elVal = document.getElementById("ppFixVal");
-    if (elVal) { elVal.textContent = fix.toFixed(4); }
-    var elSub = document.getElementById("ppFixTxt");
-    if (elSub) { elSub.textContent = "En vivo · open.er-api"; }
+    var el = document.getElementById("ppFixVal");
+    if (el) { el.textContent = fix.toFixed(4); }
+    var sub = document.getElementById("ppFixTxt");
+    if (sub) { sub.textContent = "En vivo"; }
+    _ppInitCharts();
   } catch(e) {}
 }
 setTimeout(ppFetchLiveFX, 800);
@@ -3157,5 +3206,6 @@ var PP_RAW='https://raw.githubusercontent.com/JCGT1976/SIF-Portal/main/indicador
   </div>
 </div>
 <!-- /MODAL SELECTOR CIUDAD DEADPOOL -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 </body>
 </html>
