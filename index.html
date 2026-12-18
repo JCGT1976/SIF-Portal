@@ -1087,6 +1087,44 @@
 .pp-chart-axis{display:flex;justify-content:space-between;margin-top:3px;}
 .pp-chart-axis span{color:#2a4f7a;font-size:10px;}
 </style>
+<style id="pp-fullui">
+#ppOverlay{position:fixed!important;inset:0!important;display:none;align-items:center!important;justify-content:center!important;z-index:9999!important;padding:24px!important;box-sizing:border-box!important;background:rgba(4,10,22,0.93)!important;gap:20px!important;}
+#ppOverlay.pp-show{display:flex!important;}
+.pp-card{background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-width:0!important;}
+#ppNewCard{background:#0b1930;border:1px solid #1a3a6e;border-radius:20px;width:100%;max-width:680px;overflow:hidden;font-family:inherit;}
+#ppNewCard .pph{background:#1a52a0;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;}
+#ppNewCard .pph-l{display:flex;align-items:center;gap:10px;}
+.pp-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:ppblink 1.8s infinite;}
+@keyframes ppblink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.pph-title{color:#fff;font-size:14px;font-weight:500;}
+.pph-badge{background:rgba(255,255,255,0.18);color:#fff;font-size:11px;padding:2px 10px;border-radius:20px;}
+.pph-date{color:rgba(255,255,255,0.6);font-size:12px;}
+.pph-close{background:rgba(255,255,255,0.12);border:none;color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;}
+.pp-hero{padding:22px 24px 8px;}
+.pp-hero-label{color:#4baee8;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+.pp-hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;}
+#ppFixVal{color:#fff;font-size:48px;font-weight:400;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.01em;}
+#ppFixTxt{color:#22c55e;font-size:13px;margin-top:4px;}
+.pp-hero-chart{flex:1;height:70px;position:relative;min-width:0;}
+.pp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 24px;}
+.pp-tile{background:#0d1f3c;border:1px solid #1a3a6e;border-radius:14px;padding:16px 18px;}
+.pp-tile-lbl{color:#4baee8;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:6px;}
+.pp-tile-val{color:#fff;font-size:28px;font-weight:400;font-variant-numeric:tabular-nums;line-height:1.2;}
+.pp-tile-sub{color:#64748b;font-size:11px;margin-top:3px;margin-bottom:10px;}
+.pp-tile-chart{height:48px;position:relative;}
+.pp-row3{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;padding:0 24px 16px;}
+.pp-stat{background:#0d1f3c;border:1px solid #1a3a6e;border-radius:12px;padding:12px 16px;}
+.pp-stat-lbl{color:#4baee8;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:4px;}
+.pp-stat-val{color:#fff;font-size:20px;font-weight:400;font-variant-numeric:tabular-nums;}
+.pp-green{color:#22c55e!important;}
+.pp-alert2{background:#140f00;border:1px solid #78350f;border-radius:12px;padding:12px 16px;display:flex;align-items:flex-start;gap:10px;}
+.pp-alert2-icon{color:#f59e0b;font-size:14px;margin-top:1px;flex-shrink:0;}
+.pp-alert2-ttl{color:#fbbf24;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;}
+.pp-alert2-body{color:#fde68a;font-size:12px;margin-top:3px;line-height:1.5;}
+.pp-footer{padding:10px 24px 16px;display:flex;justify-content:space-between;align-items:center;}
+.pp-footer-src{color:#1e3a5a;font-size:11px;}
+.pp-footer-ts{color:#1e3a5a;font-size:11px;}
+</style>
 </head>
 <body>
 
@@ -1503,7 +1541,7 @@
 
   <script>
     /* âââââââââââââââââââââââ CONFIG âââââââââââââââââââââââ */
-    const APP_VERSION = '2026.12.18.3';
+    const APP_VERSION = '2026.12.18.4';
     const SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
     const SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
     const DEADPOOL_URL  = 'https://jcgt1976.github.io/Deadpool/';
@@ -3207,5 +3245,33 @@ var PP_RAW='https://raw.githubusercontent.com/JCGT1976/SIF-Portal/main/indicador
 </div>
 <!-- /MODAL SELECTOR CIUDAD DEADPOOL -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script id="pp-fullui-init">
+document.addEventListener("DOMContentLoaded", function() {
+  var ov = document.getElementById("ppOverlay");
+  if (!ov) return;
+  var oldCards = ov.querySelectorAll(".pp-card");
+  oldCards.forEach(function(c) { c.style.display = "none"; });
+  if (!document.getElementById("ppNewCard")) {
+    var wrap = document.createElement("div");
+    wrap.innerHTML = __NEW_HTML__;
+    ov.appendChild(wrap.firstChild);
+  }
+  setTimeout(_ppFullInitCharts, 400);
+});
+function _ppFullInitCharts() {
+  if (typeof Chart === "undefined" || window._ppFullChartsOk) return;
+  var fxD = [18.59,18.68,18.80,18.95,19.10,19.25,19.44,19.61,19.78,19.92,19.93];
+  var tasaD = [8.00,7.75,7.50,7.25,7.00,6.75,6.50,6.25,6.25];
+  var inflD = [2.97,3.14,3.42,3.56,3.75,3.88,3.72];
+  var hFX = document.getElementById("ppHeroFX");
+  var hTasa = document.getElementById("ppChTasa");
+  var hInfl = document.getElementById("ppChInfl");
+  if (!hFX || !hTasa || !hInfl) return;
+  new Chart(hFX, {type:"line",data:{labels:fxD.map(function(_,i){return i;}),datasets:[{data:fxD,borderColor:"#1b7ec8",borderWidth:2.5,pointRadius:0,fill:true,backgroundColor:"rgba(27,126,200,0.08)",tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1200},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:18.3,max:20.1}}}});
+  new Chart(hTasa, {type:"line",data:{labels:tasaD.map(function(_,i){return i;}),datasets:[{data:tasaD,borderColor:"#4baee8",borderWidth:2,pointRadius:0,fill:true,backgroundColor:"rgba(75,174,232,0.08)",tension:0.3,borderDash:[]}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1000},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:5.8,max:8.3}}}});
+  new Chart(hInfl, {type:"bar",data:{labels:["jul","ago","sep","oct","nov","dic","1Q"],datasets:[{data:inflD,backgroundColor:inflD.map(function(v,i){return i===inflD.length-1?"#1b7ec8":"rgba(27,126,200,0.3)";}),borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:900},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:2.6,max:4.1}}}});
+  window._ppFullChartsOk = true;
+}
+</script>
 </body>
 </html>
