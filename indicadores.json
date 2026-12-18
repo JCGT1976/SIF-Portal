@@ -1,13 +1,15 @@
 {
-  "usdmxn": "18.5983",
-  "usdmxn_sub": "-0.16% vs anterior",
+  "usdmxn": "19.9222",
+  "usdmxn_sub": "▲ +7.33% vs anterior",
   "tasa": "6.25%",
-  "tasa_sub": "-25pb desde nov 6",
-  "inflacion": "3.75%",
-  "inflacion_sub": "3er mes consecutivo al alza",
+  "tasa_sub": "Sin cambio · 17 dic 2026",
+  "inflacion": "3.72%",
+  "inflacion_sub": "↘ Bajo 1Q-dic · dentro del rango objetivo",
   "diesel": "$26.85 / L",
+  "diesel_sub": "Dato oct 2026",
   "otay": "-20%",
-  "alerta": "Banxico recorta a 6.25% pero inflacion sube; presion en costos operativos frontera",
-  "ts": "17 nov 2026",
-  "fuente": "Banxico · INEGI · CH Robinson · MBN · TijuanaEDC"
+  "otay_sub": "pases agiles",
+  "alerta": "USD/MXN sube a 19.92; inflacion baja a 3.72% en 1Q-dic; Banxico mantiene tasa 6.25%",
+  "fuente": "Banxico · INEGI · TijuanaEDC",
+  "ts": "18 dic 2026"
 }
