@@ -2,7 +2,7 @@ name: Actualizar Indicadores Macro
 
 on:
   schedule:
-    - cron: '0 15 * * 1'
+    - cron: '0 21 * * 1-5'
   workflow_dispatch:
 
 jobs:
@@ -16,11 +16,29 @@ jobs:
       - name: Fetch y actualizar indicadores.json
         run: |
           python3 << 'EOF'
-          import json, urllib.request, datetime, os
+          import json, urllib.request, urllib.error, datetime, os, re
 
-          def fetch_banxico(serie, token):
-            url = 'https://www.banxico.org.mx/SieAPIRest/service/v1/series/' + serie + '/datos/oportuno'
-            req = urllib.request.Request(url, headers={'Bmx-Token': token, 'Accept': 'application/json'})
+          def fetch_banxico_fix():
+            today = datetime.date.today()
+            url = ('https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html'
+                   '?fecha=' + '{:02d}'.format(today.day) + '-'
+                   + '{:02d}'.format(today.month) + '-' + str(today.year))
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(req, timeout=15) as r:
+              html = r.read().decode('utf-8', errors='replace')
+            m = re.search(r'fue de ([0-9]+\.[0-9]+)', html)
+            if m:
+              return float(m.group(1))
+            m2 = re.search(r'es de ([0-9]+\.[0-9]+)', html)
+            if m2:
+              return float(m2.group(1))
+            return None
+
+          def fetch_banxico_serie(serie, token):
+            url = ('https://www.banxico.org.mx/SieAPIRest/service/v1/series/'
+                   + serie + '/datos/oportuno')
+            req = urllib.request.Request(url,
+              headers={'Bmx-Token': token, 'Accept': 'application/json'})
             with urllib.request.urlopen(req, timeout=15) as r:
               d = json.loads(r.read())
               return d['bmx']['series'][0]['datos'][0]['dato']
@@ -33,55 +51,50 @@ jobs:
           meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']
           fecha_str = str(hoy.day) + ' ' + meses[hoy.month - 1] + ' ' + str(hoy.year)
 
-          # USD/MXN: Banxico SF43718 con fallback a open.er-api.com
-          if token:
-            try:
-              fix = float(fetch_banxico('SF43718', token))
-              prev = float(data.get('usdmxn', str(fix)))
+          # FIX oficial Banxico (scrape publico, sin token)
+          try:
+            fix = fetch_banxico_fix()
+            if fix:
+              prev_str = data.get('usdmxn', str(fix))
+              try:
+                prev = float(prev_str)
+              except:
+                prev = fix
               diff = ((fix - prev) / prev * 100) if prev else 0
-              flecha = 'subio' if diff >= 0 else 'bajo'
               data['usdmxn'] = '{:.4f}'.format(fix)
               data['usdmxn_sub'] = ('+' if diff >= 0 else '') + '{:.2f}% vs anterior'.format(diff)
-            except Exception as e:
-              print('Banxico FIX error: ' + str(e))
-          else:
-            try:
-              req = urllib.request.Request('https://open.er-api.com/v6/latest/USD', headers={'User-Agent': 'SIF-Updater/1.0'})
-              with urllib.request.urlopen(req, timeout=15) as r:
-                er = json.loads(r.read())
-                fix = er['rates']['MXN']
-                prev = float(data.get('usdmxn', str(fix)))
-                diff = ((fix - prev) / prev * 100) if prev else 0
-                data['usdmxn'] = '{:.4f}'.format(fix)
-                data['usdmxn_sub'] = ('+' if diff >= 0 else '') + '{:.2f}% vs anterior'.format(diff)
-            except Exception as e:
-              print('FX fallback error: ' + str(e))
+              print('FIX OK: ' + str(fix))
+            else:
+              print('FIX: no encontrado en pagina Banxico')
+          except Exception as e:
+            print('FIX error: ' + str(e))
 
-          # Tasa Banxico SF61745
+          # Tasa SF61745 (requiere BANXICO_TOKEN)
           if token:
             try:
-              tasa = float(fetch_banxico('SF61745', token))
+              tasa = float(fetch_banxico_serie('SF61745', token))
               data['tasa'] = '{:.2f}%'.format(tasa)
+              print('Tasa OK: ' + str(tasa))
             except Exception as e:
               print('Tasa error: ' + str(e))
 
-          # Inflacion INPC anual SP1
+          # Inflacion SP1 (requiere BANXICO_TOKEN)
           if token:
             try:
-              infl = float(fetch_banxico('SP1', token))
+              infl = float(fetch_banxico_serie('SP1', token))
               data['inflacion'] = '{:.2f}%'.format(infl)
+              print('Inflacion OK: ' + str(infl))
             except Exception as e:
               print('Inflacion error: ' + str(e))
 
           data['ts'] = fecha_str
-          if not token:
-            data['fuente'] = 'Banxico (FX: open.er-api) · INEGI · TijuanaEDC'
+          data['fuente'] = 'Banxico FIX - INEGI - TijuanaEDC'
 
           with open('indicadores.json', 'w', encoding='utf-8') as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
+            json.dump(data, f, ensure_ascii=True, indent=2)
 
-          print('OK: ' + fecha_str)
-          print(json.dumps(data, ensure_ascii=False, indent=2))
+          print('Listo: ' + fecha_str)
+          print(json.dumps(data, indent=2))
           EOF
         env:
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
