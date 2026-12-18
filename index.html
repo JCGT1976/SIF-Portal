@@ -1484,7 +1484,7 @@
 
   <script>
     /* âââââââââââââââââââââââ CONFIG âââââââââââââââââââââââ */
-    const APP_VERSION = '2026.12.18.1';
+    const APP_VERSION = '2026.12.18.2';
     const SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
     const SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
     const DEADPOOL_URL  = 'https://jcgt1976.github.io/Deadpool/';
@@ -2959,6 +2959,21 @@ function toggleLang(){
     window.createUser = createUser;
 
         async function ppFetchLiveFX() {
+  try {
+    var r = await fetch("https://open.er-api.com/v6/latest/USD", { cache: "no-store" });
+    if (!r.ok) return;
+    var d = await r.json();
+    if (!d || !d.rates || !d.rates.MXN) return;
+    var fix = Number(d.rates.MXN);
+    var elVal = document.getElementById("ppFixVal");
+    if (elVal) { elVal.textContent = fix.toFixed(4); }
+    var elSub = document.getElementById("ppFixTxt");
+    if (elSub) { elSub.textContent = "En vivo · open.er-api"; }
+  } catch(e) {}
+}
+setTimeout(ppFetchLiveFX, 800);
+setInterval(ppFetchLiveFX, 300000);
+async function ppFetchLiveFX() {
   try {
     var r = await fetch("https://open.er-api.com/v6/latest/USD", { cache: "no-store" });
     if (!r.ok) return;
