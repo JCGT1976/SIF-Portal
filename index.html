@@ -1068,25 +1068,8 @@
     .pp-alerta svg{width:14px;height:14px;stroke:var(--warning);fill:none;stroke-width:2;flex-shrink:0;margin-top:1px}
     .pp-ts{text-align:center;font-size:11px;color:var(--ink-300);padding:10px 4px 6px;font-family:var(--font-sans)}
   </style>
-<style id="pp-mi-tech">
-#ppOverlay{background:rgba(8,16,32,0.92)!important;gap:20px!important;padding:32px!important;}
-.pp-card{background:#0d1f3c!important;border:1px solid #1b4f8a!important;border-radius:16px!important;overflow:hidden!important;min-width:300px!important;}
-.pp-card-header{background:#1a52a0!important;padding:14px 20px!important;}
-.pp-card-title,.pp-titulo{color:#fff!important;font-size:14px!important;font-weight:500!important;}
-.pp-kpi-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;padding:16px!important;}
-.pp-kpi{background:#122244!important;border:1px solid #1b4f8a!important;border-radius:10px!important;padding:12px 14px!important;}
-.pp-kpi-label,.pp-label{color:#4baee8!important;font-size:10px!important;text-transform:uppercase!important;letter-spacing:.07em!important;font-weight:500!important;}
-#ppFixVal,#ppTasaVal,#ppInflVal{color:#fff!important;font-size:28px!important;font-weight:500!important;font-variant-numeric:tabular-nums!important;display:block!important;line-height:1.2!important;}
-#ppFixTxt{color:#22c55e!important;font-size:12px!important;}
-.pp-alerta{background:#1a1500!important;border:1px solid #78350f!important;border-radius:10px!important;margin:0 16px 16px!important;padding:12px 14px!important;}
-.pp-alerta-titulo{color:#fbbf24!important;font-size:11px!important;text-transform:uppercase!important;font-weight:500!important;}
-.pp-alerta-texto,.pp-alerta-body{color:#fde68a!important;font-size:12px!important;line-height:1.5!important;}
-.pp-badge{background:rgba(255,255,255,0.18)!important;color:#fff!important;border-radius:20px!important;font-size:11px!important;padding:2px 9px!important;}
-.pp-ts,.pp-fuente{color:#2a4f7a!important;font-size:11px!important;padding:0 16px 14px!important;}
-.pp-chart-wrap{height:52px;margin-top:10px;position:relative;}
-.pp-chart-axis{display:flex;justify-content:space-between;margin-top:3px;}
-.pp-chart-axis span{color:#2a4f7a;font-size:10px;}
-</style>
+
+
 <style id="pp-fullui">
 #ppOverlay{position:fixed!important;inset:0!important;display:none;align-items:center!important;justify-content:center!important;z-index:9999!important;padding:24px!important;box-sizing:border-box!important;background:rgba(4,10,22,0.93)!important;gap:20px!important;}
 #ppOverlay.pp-show{display:flex!important;}
@@ -1541,7 +1524,7 @@
 
   <script>
     /* âââââââââââââââââââââââ CONFIG âââââââââââââââââââââââ */
-    const APP_VERSION = '2026.12.18.4';
+    const APP_VERSION = '2026.12.18.5';
     const SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
     const SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
     const DEADPOOL_URL  = 'https://jcgt1976.github.io/Deadpool/';
@@ -3245,6 +3228,7 @@ var PP_RAW='https://raw.githubusercontent.com/JCGT1976/SIF-Portal/main/indicador
 </div>
 <!-- /MODAL SELECTOR CIUDAD DEADPOOL -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
 <script id="pp-fullui-init">
 document.addEventListener("DOMContentLoaded", function() {
   var ov = document.getElementById("ppOverlay");
@@ -3253,7 +3237,7 @@ document.addEventListener("DOMContentLoaded", function() {
   oldCards.forEach(function(c) { c.style.display = "none"; });
   if (!document.getElementById("ppNewCard")) {
     var wrap = document.createElement("div");
-    wrap.innerHTML = __NEW_HTML__;
+    wrap.innerHTML = "<div id=\"ppNewCard\"><div class=\"pph\"><div class=\"pph-l\"><div class=\"pp-dot\"></div><span class=\"pph-title\">Indicadores Macro</span><span class=\"pph-badge\">En vivo</span></div><div class=\"pph-l\"><span class=\"pph-date\" id=\"ppTs\">18 dic 2026</span><button class=\"pph-close\" onclick=\"cerrarPopup()\">x</button></div></div><div class=\"pp-hero\"><div class=\"pp-hero-label\">USD / MXN FIX</div><div class=\"pp-hero-row\"><div><div id=\"ppFixVal\">19.9222</div><div id=\"ppFixTxt\">▲ +7.33% vs anterior</div></div><div class=\"pp-hero-chart\"><canvas id=\"ppHeroFX\" role=\"img\" aria-label=\"Tendencia USD/MXN\"></canvas></div></div></div><div class=\"pp-grid2\"><div class=\"pp-tile\"><div class=\"pp-tile-lbl\">Tasa Banxico</div><div class=\"pp-tile-val\" id=\"ppTasaVal\">6.25%</div><div class=\"pp-tile-sub\">Sin cambio · 17 dic 2026</div><div class=\"pp-tile-chart\"><canvas id=\"ppChTasa\" role=\"img\" aria-label=\"Tasa historica\"></canvas></div></div><div class=\"pp-tile\"><div class=\"pp-tile-lbl\">Inflacion anual INEGI</div><div class=\"pp-tile-val\" id=\"ppInflVal\">3.72%</div><div class=\"pp-tile-sub\" id=\"ppInflSub\">↘ Baja 1Q-dic · 4to mes al alza</div><div class=\"pp-tile-chart\"><canvas id=\"ppChInfl\" role=\"img\" aria-label=\"Inflacion historica\"></canvas></div></div></div><div class=\"pp-row3\"><div class=\"pp-stat\"><div class=\"pp-stat-lbl\">Diesel MX</div><div class=\"pp-stat-val\">$26.85<span style=\"font-size:12px;color:#64748b;\">/L</span></div></div><div class=\"pp-stat\"><div class=\"pp-stat-lbl\">Cruce Otay</div><div class=\"pp-stat-val pp-green\">-20%</div></div><div class=\"pp-alert2\"><span class=\"pp-alert2-icon\">⚡</span><div><div class=\"pp-alert2-ttl\">Alerta · flujo efectivo</div><div class=\"pp-alert2-body\" id=\"ppAlerta\">USD/MXN sube a 19.92; inflacion baja a 3.72% en 1Q-dic; Banxico mantiene tasa 6.25%</div></div></div></div><div class=\"pp-footer\"><span class=\"pp-footer-src\">Banxico · INEGI · TijuanaEDC</span><span class=\"pp-footer-ts\" id=\"ppFuente\">open.er-api · 18 dic 2026</span></div></div>";
     ov.appendChild(wrap.firstChild);
   }
   setTimeout(_ppFullInitCharts, 400);
