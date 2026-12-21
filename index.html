@@ -1071,6 +1071,7 @@
 
 
 
+
 <style id="pp-v3">
 #ppOverlay{position:fixed!important;inset:0!important;display:none!important;align-items:center!important;justify-content:center!important;z-index:9999!important;padding:24px!important;box-sizing:border-box!important;background:rgba(4,10,22,0.93)!important;gap:0!important;}
 #ppOverlay.pp-show{display:flex!important;}
@@ -1526,7 +1527,7 @@
 
   <script>
     /* âââââââââââââââââââââââ CONFIG âââââââââââââââââââââââ */
-    const APP_VERSION = '2026.12.18.6';
+    const APP_VERSION = '2026.12.21.1';
     const SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
     const SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
     const DEADPOOL_URL  = 'https://jcgt1976.github.io/Deadpool/';
@@ -3232,31 +3233,3 @@ var PP_RAW='https://raw.githubusercontent.com/JCGT1976/SIF-Portal/main/indicador
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 
 
-<div id="ppNewCard"><div class="pph"><div class="pph-l"><div class="pp-livedot"></div><span class="pph-title">Indicadores Macro</span><span class="pph-badge">En vivo</span></div><div class="pph-l"><span class="pph-date" id="ppTs">18 dic 2026</span><button class="pph-close" onclick="cerrarPopup()">x</button></div></div><div class="pp-hero"><div class="pp-hero-lbl">USD / MXN FIX</div><div class="pp-hero-row"><div class="pp-hero-left"><span id="ppFixVal">19.9222</span><span id="ppFixTxt">▲ +7.33% vs anterior</span></div><div class="pp-hero-chart"><canvas id="ppHeroFX" role="img" aria-label="USD/MXN tendencia"></canvas></div></div></div><div class="pp-g2"><div class="pp-tile"><div class="pp-tlbl">Tasa Banxico</div><div class="pp-tval" id="ppTasaVal">6.25%</div><div class="pp-tsub">Sin cambio &middot; 17 dic 2026</div><div class="pp-tchart"><canvas id="ppChTasa" role="img" aria-label="Tasa historica"></canvas></div></div><div class="pp-tile"><div class="pp-tlbl">Inflaci&oacute;n anual INEGI</div><div class="pp-tval" id="ppInflVal">3.72%</div><div class="pp-tsub" id="ppInflSub">↘ Baja 1Q-dic &middot; 4to mes al alza</div><div class="pp-tchart"><canvas id="ppChInfl" role="img" aria-label="Inflacion historica"></canvas></div></div></div><div class="pp-g3"><div class="pp-stat"><div class="pp-slbl">Diesel MX</div><div class="pp-sval">$26.85<span style="font-size:12px;color:#475569;">/L</span></div><div class="pp-ssub">oct 2026</div></div><div class="pp-stat"><div class="pp-slbl">Cruce Otay</div><div class="pp-sval pp-green">-20%</div><div class="pp-ssub">pases &aacute;giles</div></div><div class="pp-aler"><span class="pp-aler-ico">&#9889;</span><div><div class="pp-aler-ttl">Alerta &middot; flujo efectivo</div><div class="pp-aler-txt" id="ppAlerta">USD/MXN sube a 19.92; inflacion baja a 3.72% en 1Q-dic; Banxico mantiene tasa 6.25%</div></div></div></div><div class="pp-foot"><span>Banxico &middot; INEGI &middot; TijuanaEDC</span><span id="ppFuente">open.er-api &middot; 18 dic 2026</span></div></div>
-<script id="pp-v3-init">
-document.addEventListener("DOMContentLoaded",function(){
-  var ov=document.getElementById("ppOverlay");
-  var card=document.getElementById("ppNewCard");
-  if(!ov||!card)return;
-  card.style.display="";
-  ov.appendChild(card);
-  setTimeout(_ppV3Charts,350);
-});
-function _ppV3Charts(){
-  if(typeof Chart==="undefined"||window._ppV3ok)return;
-  var fxD=[18.59,18.68,18.80,18.95,19.10,19.25,19.44,19.61,19.78,19.92,19.93];
-  var tsD=[8.00,7.75,7.50,7.25,7.00,6.75,6.50,6.25,6.25];
-  var inD=[2.97,3.14,3.42,3.56,3.75,3.88,3.72];
-  var hFX=document.getElementById("ppHeroFX");
-  var hTs=document.getElementById("ppChTasa");
-  var hIn=document.getElementById("ppChInfl");
-  if(!hFX||!hTs||!hIn)return;
-  new Chart(hFX,{type:"line",data:{labels:fxD.map(function(_,i){return i;}),datasets:[{data:fxD,borderColor:"#1b7ec8",borderWidth:2.5,pointRadius:0,fill:true,backgroundColor:"rgba(27,126,200,0.08)",tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1400},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:18.3,max:20.1}}}});
-  new Chart(hTs,{type:"line",data:{labels:tsD.map(function(_,i){return i;}),datasets:[{data:tsD,borderColor:"#4baee8",borderWidth:2,pointRadius:[0,0,0,0,0,0,0,5,0],pointBackgroundColor:"#4baee8",fill:true,backgroundColor:"rgba(75,174,232,0.07)",tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1200},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:5.9,max:8.3}}}});
-  new Chart(hIn,{type:"bar",data:{labels:["j","a","s","o","n","d","1Q"],datasets:[{data:inD,backgroundColor:inD.map(function(v,i){return i===inD.length-1?"#1b7ec8":"rgba(27,126,200,0.3)";}),borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1000},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:2.6,max:4.1}}}});
-  window._ppV3ok=true;
-}
-</script>
-
-</body>
-</html>
