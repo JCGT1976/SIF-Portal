@@ -1,15 +1,38 @@
 {
-  "usdmxn": "19.9222",
-  "usdmxn_sub": "\u25b2 +7.33% vs anterior",
+  "usdmxn": "19.9660",
+  "usdmxn_sub": "+7.35% vs anterior",
   "tasa": "6.25%",
-  "tasa_sub": "Sin cambio \u00b7 17 dic 2026",
+  "tasa_sub": "Sin cambio 17 dic 2026",
   "inflacion": "3.72%",
-  "inflacion_sub": "\u2198 Bajo 1Q-dic \u00b7 dentro del rango objetivo",
+  "inflacion_sub": "Baja 1Q-dic - 4to mes al alza",
   "diesel": "$26.85 / L",
   "diesel_sub": "Dato oct 2026",
   "otay": "-20%",
   "otay_sub": "pases agiles",
-  "alerta": "USD/MXN sube a 19.92; inflacion baja a 3.72% en 1Q-dic; Banxico mantiene tasa 6.25%",
+  "alerta": "USD/MXN toca 20.00; FIX cierra en 19.97; Banxico mantiene tasa 6.25%",
+  "alerta_url": "https://ruptura360.mx/el-pais/precio-dolar-hoy-18-diciembre-2026-bancos-mexico/",
   "fuente": "Banxico - INEGI - TijuanaEDC",
-  "ts": "18 dic 2026"
+  "ts": "21 dic 2026",
+  "noticias": [
+    {
+      "cat": "MAQUILA LCD/LED",
+      "txt": "Changhong abre planta TV en Tijuana; inv. $4M USD para LCD/LED",
+      "url": "https://mexicobusiness.news/trade-and-investment/news/changhong-evaluates-tv-manufacturing-investment-tijuana"
+    },
+    {
+      "cat": "SAMSUNG TIJUANA",
+      "txt": "Abandona hornos; se concentra en TVs. 225,000 m2 / 5,600 empleos",
+      "url": "https://expansion.mx/tecnologia/2026/12/15/samsung-dejara-fabricar-hornos-tijuana-produccion-televisores"
+    },
+    {
+      "cat": "ARANCEL TV 8528.72.06",
+      "txt": "IGI 15%; NOM-001-SCFI + NOM-032-ENER obligatorias",
+      "url": "https://www.ventanillaunica.gob.mx/vucem/index.html"
+    },
+    {
+      "cat": "REFURBISH DESDE CHINA",
+      "txt": "Smartphones reacond. 0% MFN; IFT + homologacion requeridos",
+      "url": "https://www.sat.gob.mx/consultas/01190/conoce-las-mercancias-importadas-temporalmente"
+    }
+  ]
 }
