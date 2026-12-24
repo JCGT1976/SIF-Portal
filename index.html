@@ -1072,44 +1072,63 @@
 
 
 
-<style id="pp-v3">
-#ppOverlay{position:fixed!important;inset:0!important;display:none!important;align-items:center!important;justify-content:center!important;z-index:9999!important;padding:24px!important;box-sizing:border-box!important;background:rgba(4,10,22,0.93)!important;gap:0!important;}
+
+<style id="pp-v4">
+#ppOverlay{position:fixed!important;inset:0!important;display:none!important;align-items:center!important;justify-content:center!important;z-index:9999!important;padding:20px!important;box-sizing:border-box!important;background:rgba(4,10,22,0.93)!important;gap:20px!important;overflow-y:auto!important;}
 #ppOverlay.pp-show{display:flex!important;}
-#ppOverlay .pp-card{display:none!important;}
-#ppNewCard{background:#0b1930;border:1px solid #1a3a6e;border-radius:20px;width:100%;max-width:680px;overflow:hidden;}
-.pph{background:#1a52a0;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;}
-.pph-l{display:flex;align-items:center;gap:10px;}
-.pp-livedot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:ppblink 1.8s infinite;}
+.pp-card{background:#0b1930!important;border:1px solid #1a3a6e!important;border-radius:16px!important;overflow:hidden!important;min-width:0!important;max-width:380px!important;width:100%!important;box-shadow:none!important;}
+.pp-card-header,.pp-header{background:#1a52a0!important;padding:12px 18px!important;}
+.pp-card-title,.pp-titulo{color:#fff!important;font-size:13px!important;font-weight:500!important;}
+.pp-noticias-item{display:flex!important;align-items:flex-start!important;gap:10px!important;padding:10px 16px!important;border-bottom:1px solid rgba(255,255,255,0.05)!important;text-decoration:none!important;color:inherit!important;transition:background .15s!important;}
+.pp-noticias-item:hover{background:rgba(27,126,200,0.1)!important;}
+.pp-noticias-icon{background:#122244!important;border:1px solid #1b4f8a!important;border-radius:8px!important;width:36px!important;height:36px!important;flex-shrink:0!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#4baee8!important;font-size:16px!important;}
+.pp-noticias-body{flex:1!important;min-width:0!important;}
+.pp-noticias-cat{color:#4baee8!important;font-size:9px!important;text-transform:uppercase!important;letter-spacing:.07em!important;font-weight:500!important;margin-bottom:3px!important;}
+.pp-noticias-txt{color:#cbd5e1!important;font-size:12px!important;line-height:1.4!important;}
+.pp-noticias-link{color:#4baee8!important;font-size:14px!important;flex-shrink:0!important;opacity:.7!important;}
+.pp-tendencia{margin:10px 12px!important;background:#1a1500!important;border:1px solid #78350f!important;border-radius:10px!important;padding:10px 14px!important;display:flex!important;align-items:center!important;gap:8px!important;text-decoration:none!important;}
+.pp-tendencia-txt{color:#fbbf24!important;font-size:12px!important;font-weight:500!important;}
+#ppNewCard{background:#0b1930;border:1px solid #1a3a6e;border-radius:16px;width:100%;max-width:360px;overflow:hidden;}
+.pph{background:#1a52a0;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;}
+.pph-l{display:flex;align-items:center;gap:8px;}
+.pp-livedot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:ppblink 1.8s infinite;}
 @keyframes ppblink{0%,100%{opacity:1}50%{opacity:.25}}
-.pph-title{color:#fff;font-size:14px;font-weight:500;}
-.pph-badge{background:rgba(255,255,255,0.2);color:#fff;font-size:11px;padding:2px 10px;border-radius:20px;}
-.pph-date{color:rgba(255,255,255,0.65);font-size:12px;}
-.pph-close{background:rgba(255,255,255,0.14);border:none;color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:16px;line-height:1;}
-.pp-hero{padding:22px 24px 12px;border-bottom:1px solid rgba(255,255,255,0.06);}
-.pp-hero-lbl{color:#4baee8;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
-.pp-hero-row{display:flex;align-items:flex-end;gap:24px;}
+.pph-title{color:#fff;font-size:13px;font-weight:500;}
+.pph-badge{background:rgba(255,255,255,0.2);color:#fff;font-size:10px;padding:1px 8px;border-radius:20px;}
+.pph-date{color:rgba(255,255,255,0.65);font-size:11px;}
+.pph-close{background:rgba(255,255,255,0.14);border:none;color:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:14px;line-height:1;}
+.pp-hero{padding:16px 18px 10px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.pp-hero-lbl{color:#4baee8;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+.pp-hero-row{display:flex;align-items:flex-end;gap:16px;}
 .pp-hero-left{flex-shrink:0;}
-#ppFixVal{color:#fff;font-size:52px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.02em;display:block;}
-#ppFixTxt{color:#22c55e;font-size:13px;margin-top:5px;display:block;}
-.pp-hero-chart{flex:1;height:72px;position:relative;min-width:0;}
-.pp-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 24px;}
-.pp-tile{background:#0d1f3c;border:1px solid #1a3a6e;border-radius:14px;padding:16px 18px;}
-.pp-tlbl{color:#4baee8;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:6px;}
-.pp-tval{color:#fff;font-size:30px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1.1;}
-.pp-tsub{color:#64748b;font-size:11px;margin-top:3px;margin-bottom:10px;}
-.pp-tchart{height:50px;position:relative;}
-.pp-g3{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;padding:0 24px 18px;}
-.pp-stat{background:#0d1f3c;border:1px solid #1a3a6e;border-radius:12px;padding:12px 16px;}
-.pp-slbl{color:#4baee8;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:5px;}
-.pp-sval{color:#fff;font-size:21px;font-weight:400;font-variant-numeric:tabular-nums;}
-.pp-ssub{color:#475569;font-size:10px;margin-top:3px;}
+#ppFixVal{color:#fff;font-size:42px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.02em;display:block;}
+#ppFixTxt{color:#22c55e;font-size:12px;margin-top:4px;display:block;}
+.pp-hero-chart{flex:1;height:60px;position:relative;min-width:0;}
+.pp-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px;}
+.pp-tile{background:#0d1f3c;border:1px solid #1a3a6e;border-radius:12px;padding:12px 14px;}
+.pp-tlbl{color:#4baee8;font-size:9px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:4px;}
+.pp-tval{color:#fff;font-size:24px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1.2;}
+.pp-tsub{color:#64748b;font-size:10px;margin-top:2px;margin-bottom:8px;}
+.pp-tchart{height:44px;position:relative;}
+.pp-g3{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 18px 12px;}
+.pp-stat{background:#0d1f3c;border:1px solid #1a3a6e;border-radius:10px;padding:10px 14px;}
+.pp-slbl{color:#4baee8;font-size:9px;text-transform:uppercase;letter-spacing:.07em;font-weight:500;margin-bottom:3px;}
+.pp-sval{color:#fff;font-size:18px;font-weight:400;font-variant-numeric:tabular-nums;}
+.pp-ssub{color:#475569;font-size:9px;margin-top:2px;}
 .pp-green{color:#22c55e!important;}
-.pp-aler{background:#140f00;border:1px solid #78350f;border-radius:12px;padding:12px 16px;display:flex;align-items:flex-start;gap:9px;}
-.pp-aler-ico{color:#f59e0b;font-size:16px;line-height:1;flex-shrink:0;}
-.pp-aler-ttl{color:#fbbf24;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:500;}
-.pp-aler-txt{color:#fde68a;font-size:11px;margin-top:4px;line-height:1.5;}
-.pp-foot{padding:10px 24px 16px;display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.05);}
-.pp-foot span{color:#1e3a5a;font-size:11px;}
+.pp-aler{background:#140f00;border:1px solid #78350f;border-radius:10px;padding:10px 14px;margin:0 18px 12px;display:flex;align-items:flex-start;gap:8px;text-decoration:none;}
+.pp-aler-ico{color:#f59e0b;font-size:14px;flex-shrink:0;}
+.pp-aler-ttl{color:#fbbf24;font-size:9px;text-transform:uppercase;letter-spacing:.06em;font-weight:500;}
+.pp-aler-txt{color:#fde68a;font-size:11px;margin-top:2px;line-height:1.4;}
+.pp-foot{padding:8px 18px 12px;display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.05);}
+.pp-foot span{color:#1e3a5a;font-size:10px;}
+@media(max-width:780px){
+  #ppOverlay{flex-direction:column!important;align-items:center!important;padding:12px!important;gap:12px!important;}
+  .pp-card{max-width:100%!important;}
+  #ppNewCard{max-width:100%!important;}
+  .pp-g2{grid-template-columns:1fr 1fr!important;}
+  #ppFixVal{font-size:34px!important;}
+}
 </style>
 </head>
 <body>
@@ -1527,7 +1546,7 @@
 
   <script>
     /* âââââââââââââââââââââââ CONFIG âââââââââââââââââââââââ */
-    const APP_VERSION = '2026.12.21.1';
+    const APP_VERSION = '2026.12.24.1';
     const SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
     const SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
     const DEADPOOL_URL  = 'https://jcgt1976.github.io/Deadpool/';
@@ -3233,3 +3252,97 @@ var PP_RAW='https://raw.githubusercontent.com/JCGT1976/SIF-Portal/main/indicador
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 
 
+
+<div id="ppNewCard"><div class="pph"><div class="pph-l"><div class="pp-livedot"></div><span class="pph-title">Indicadores Macro</span><span class="pph-badge">En vivo</span></div><div class="pph-l"><span class="pph-date" id="ppTs">21 dic 2026</span><button class="pph-close" onclick="cerrarPopup()">x</button></div></div><div class="pp-hero"><div class="pp-hero-lbl">USD / MXN FIX</div><div class="pp-hero-row"><div class="pp-hero-left"><span id="ppFixVal">19.9660</span><span id="ppFixTxt">&#9650; +7.35% vs anterior</span></div><div class="pp-hero-chart"><canvas id="ppHeroFX" role="img" aria-label="USD/MXN tendencia"></canvas></div></div></div><div class="pp-g2"><div class="pp-tile"><div class="pp-tlbl">Tasa Banxico</div><div class="pp-tval" id="ppTasaVal">6.25%</div><div class="pp-tsub">Sin cambio &middot; 17 dic</div><div class="pp-tchart"><canvas id="ppChTasa" role="img" aria-label="Tasa"></canvas></div></div><div class="pp-tile"><div class="pp-tlbl">Inflaci&oacute;n INEGI</div><div class="pp-tval" id="ppInflVal">3.72%</div><div class="pp-tsub" id="ppInflSub">&#8600; Baja 1Q-dic</div><div class="pp-tchart"><canvas id="ppChInfl" role="img" aria-label="Inflacion"></canvas></div></div></div><div class="pp-g3"><div class="pp-stat"><div class="pp-slbl">Diesel MX</div><div class="pp-sval">$26.85<span style="font-size:11px;color:#475569;">/L</span></div><div class="pp-ssub">oct 2026</div></div><div class="pp-stat"><div class="pp-slbl">Cruce Otay</div><div class="pp-sval pp-green">-20%</div><div class="pp-ssub">pases &aacute;giles</div></div></div><a class="pp-aler" id="ppAlertaLink" href="https://ruptura360.mx/el-pais/precio-dolar-hoy-18-diciembre-2026-bancos-mexico/" target="_blank" rel="noopener"><span class="pp-aler-ico">&#9889;</span><div><div class="pp-aler-ttl">Alerta &middot; flujo efectivo</div><div class="pp-aler-txt" id="ppAlerta">USD/MXN toca 20.00; FIX cierra 19.97; Banxico mantiene 6.25%</div></div></a><div class="pp-foot"><span>Banxico &middot; INEGI &middot; TijuanaEDC</span><span id="ppFuente">En vivo &middot; 21 dic 2026</span></div></div>
+<script id="pp-v4-init">
+var _ppOrigMostrar = window.mostrarPopupPulso;
+window.mostrarPopupPulso = function mostrarPopupPulso() {
+  _ppBuildV4();
+  if (typeof _ppOrigMostrar === "function") _ppOrigMostrar.apply(this, arguments);
+};
+window.mostrarPopupPulso = window.mostrarPopupPulso;
+
+function _ppBuildV4() {
+  var ov = document.getElementById("ppOverlay");
+  if (!ov) return;
+  if (!document.getElementById("ppNewCard")) {
+    var wrap = document.createElement("div");
+    wrap.innerHTML = "<div id=\"ppNewCard\"><div class=\"pph\"><div class=\"pph-l\"><div class=\"pp-livedot\"></div><span class=\"pph-title\">Indicadores Macro</span><span class=\"pph-badge\">En vivo</span></div><div class=\"pph-l\"><span class=\"pph-date\" id=\"ppTs\">21 dic 2026</span><button class=\"pph-close\" onclick=\"cerrarPopup()\">x</button></div></div><div class=\"pp-hero\"><div class=\"pp-hero-lbl\">USD / MXN FIX</div><div class=\"pp-hero-row\"><div class=\"pp-hero-left\"><span id=\"ppFixVal\">19.9660</span><span id=\"ppFixTxt\">&#9650; +7.35% vs anterior</span></div><div class=\"pp-hero-chart\"><canvas id=\"ppHeroFX\" role=\"img\" aria-label=\"USD/MXN tendencia\"></canvas></div></div></div><div class=\"pp-g2\"><div class=\"pp-tile\"><div class=\"pp-tlbl\">Tasa Banxico</div><div class=\"pp-tval\" id=\"ppTasaVal\">6.25%</div><div class=\"pp-tsub\">Sin cambio &middot; 17 dic</div><div class=\"pp-tchart\"><canvas id=\"ppChTasa\" role=\"img\" aria-label=\"Tasa\"></canvas></div></div><div class=\"pp-tile\"><div class=\"pp-tlbl\">Inflaci&oacute;n INEGI</div><div class=\"pp-tval\" id=\"ppInflVal\">3.72%</div><div class=\"pp-tsub\" id=\"ppInflSub\">&#8600; Baja 1Q-dic</div><div class=\"pp-tchart\"><canvas id=\"ppChInfl\" role=\"img\" aria-label=\"Inflacion\"></canvas></div></div></div><div class=\"pp-g3\"><div class=\"pp-stat\"><div class=\"pp-slbl\">Diesel MX</div><div class=\"pp-sval\">$26.85<span style=\"font-size:11px;color:#475569;\">/L</span></div><div class=\"pp-ssub\">oct 2026</div></div><div class=\"pp-stat\"><div class=\"pp-slbl\">Cruce Otay</div><div class=\"pp-sval pp-green\">-20%</div><div class=\"pp-ssub\">pases &aacute;giles</div></div></div><a class=\"pp-aler\" id=\"ppAlertaLink\" href=\"https://ruptura360.mx/el-pais/precio-dolar-hoy-18-diciembre-2026-bancos-mexico/\" target=\"_blank\" rel=\"noopener\"><span class=\"pp-aler-ico\">&#9889;</span><div><div class=\"pp-aler-ttl\">Alerta &middot; flujo efectivo</div><div class=\"pp-aler-txt\" id=\"ppAlerta\">USD/MXN toca 20.00; FIX cierra 19.97; Banxico mantiene 6.25%</div></div></a><div class=\"pp-foot\"><span>Banxico &middot; INEGI &middot; TijuanaEDC</span><span id=\"ppFuente\">En vivo &middot; 21 dic 2026</span></div></div>";
+    ov.appendChild(wrap.firstChild);
+    setTimeout(_ppV4Charts, 400);
+  }
+}
+
+function _ppV4Charts() {
+  if (typeof Chart === "undefined" || window._ppV4ok) return;
+  var fxD=[18.59,18.68,18.80,18.95,19.10,19.25,19.44,19.61,19.78,19.92,19.97];
+  var tsD=[8.00,7.75,7.50,7.25,7.00,6.75,6.50,6.25,6.25];
+  var inD=[2.97,3.14,3.42,3.56,3.75,3.88,3.72];
+  var hFX=document.getElementById("ppHeroFX");
+  var hTs=document.getElementById("ppChTasa");
+  var hIn=document.getElementById("ppChInfl");
+  if(!hFX||!hTs||!hIn)return;
+  new Chart(hFX,{type:"line",data:{labels:fxD.map(function(_,i){return i;}),datasets:[{data:fxD,borderColor:"#1b7ec8",borderWidth:2,pointRadius:0,fill:true,backgroundColor:"rgba(27,126,200,0.08)",tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1200},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:18.3,max:20.2}}}});
+  new Chart(hTs,{type:"line",data:{labels:tsD.map(function(_,i){return i;}),datasets:[{data:tsD,borderColor:"#4baee8",borderWidth:2,pointRadius:0,fill:true,backgroundColor:"rgba(75,174,232,0.07)",tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:1000},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:5.9,max:8.3}}}});
+  new Chart(hIn,{type:"bar",data:{labels:["j","a","s","o","n","d","1Q"],datasets:[{data:inD,backgroundColor:inD.map(function(v,i){return i===inD.length-1?"#1b7ec8":"rgba(27,126,200,0.3)";}),borderRadius:3,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:900},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,min:2.6,max:4.1}}}});
+  window._ppV4ok=true;
+}
+
+function _ppRenderNoticias(noticias) {
+  if (!noticias || !noticias.length) return;
+  var cards = document.querySelectorAll("#ppOverlay .pp-card");
+  var pulso = null;
+  for (var i=0; i<cards.length; i++) { if (!cards[i].id || cards[i].id !== "ppNewCard") { pulso = cards[i]; break; } }
+  if (!pulso) return;
+  var container = pulso.querySelector(".pp-noticias-container");
+  if (!container) {
+    container = document.createElement("div");
+    container.className = "pp-noticias-container";
+    var body = pulso.querySelector(".pp-card-body") || pulso;
+    var alerta = body.querySelector(".pp-alerta,.pp-tendencia");
+    if (alerta) { body.insertBefore(container, alerta); }
+    else { body.appendChild(container); }
+  }
+  container.innerHTML = "";
+  var iconos = ["&#x1F4FA;","&#x1F5A5;","&#x1F4CB;","&#x267B;"];
+  noticias.forEach(function(n, idx) {
+    var a = document.createElement("a");
+    a.className = "pp-noticias-item";
+    a.href = n.url || "#";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.innerHTML = '<div class="pp-noticias-icon">' + (iconos[idx]||"&#x1F517;") + '</div>' +
+      '<div class="pp-noticias-body"><div class="pp-noticias-cat">' + n.cat + '</div>' +
+      '<div class="pp-noticias-txt">' + n.txt + '</div></div>' +
+      '<div class="pp-noticias-link">&#x2197;</div>';
+    container.appendChild(a);
+  });
+}
+
+var _ppOrigUpdateDOM = window.ppUpdateDOM;
+if (typeof _ppOrigUpdateDOM === "function") {
+  window.ppUpdateDOM = function(d) {
+    _ppOrigUpdateDOM(d);
+    if (d && d.noticias) _ppRenderNoticias(d.noticias);
+  };
+}
+
+async function ppFetchLiveFX() {
+  try {
+    var r = await fetch("https://open.er-api.com/v6/latest/USD",{cache:"no-store"});
+    if(!r.ok)return;
+    var d = await r.json();
+    if(!d||!d.rates||!d.rates.MXN)return;
+    var fix = Number(d.rates.MXN);
+    var el = document.getElementById("ppFixVal");
+    if(el){el.textContent=fix.toFixed(4);}
+    var sub = document.getElementById("ppFixTxt");
+    if(sub){sub.textContent="En vivo · er-api";}
+    var src = document.getElementById("ppFuente");
+    var now = new Date(); var meses=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+    if(src){src.textContent="En vivo · "+now.getDate()+" "+meses[now.getMonth()]+" "+now.getFullYear();}
+  } catch(e){}
+}
+setTimeout(ppFetchLiveFX,1000);
+setInterval(ppFetchLiveFX,300000);
+</script>
